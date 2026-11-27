@@ -36,10 +36,10 @@ p{margin:0 0 12px}.wrap{max-width:980px;margin:0 auto}.band{padding:clamp(40px,6
 .cta:hover{transform:translateY(-2px)}.small{font-size:14px;color:var(--soft)}.hero .small{color:#e9cfd3}
 .frames{display:flex;justify-content:center;gap:14px;margin:26px 0 0;flex-wrap:wrap}
 .frame{background:#3a2a1a;padding:10px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.frame svg{display:block;width:150px;height:200px}
+.frame img{display:block;width:150px;height:200px;object-fit:cover}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
-.card svg{width:100%;height:auto;border:8px solid #3a2a1a;border-radius:3px}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid #3a2a1a;border-radius:3px}
 .card b{display:block;margin-top:10px}.card span{font-size:14px;color:var(--soft)}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
 .group{background:var(--card);border-left:5px solid var(--gold);border-radius:10px;padding:18px}
@@ -55,7 +55,7 @@ p{margin:0 0 12px}.wrap{max-width:980px;margin:0 auto}.band{padding:clamp(40px,6
 .guar{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--soft)}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:28px 18px 40px}
-@media(max-width:600px){.guar{grid-template-columns:1fr;justify-items:center;text-align:center}.frame svg{width:96px;height:128px}}
+@media(max-width:600px){.guar{grid-template-columns:1fr;justify-items:center;text-align:center}.frame img{width:96px;height:128px}}
 </style>
 </head>
 <body>
@@ -76,7 +76,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:28px 18px 40px
     <div class="eyebrow">Mira de cerca</div>
     <h2>Algunos cuadros de la colección</h2>
     <div class="grid" id="gallery"></div>
-    <p class="small" style="text-align:center;margin-top:12px">Imágenes de muestra.</p>
+    <p class="small" style="text-align:center;margin-top:12px">Obras clásicas de arte sacro.</p>
   </div>
 </section>
 
@@ -159,6 +159,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:28px 18px 40px
 </section>
 
 <footer>
+  <p>Obras de dominio público: Pompeo Batoni, Bartolomé Esteban Murillo, Guido Reni y otros maestros clásicos.</p>
   <p>Soporte: suporteprodutosoficial@gmail.com</p>
   <p>© 2026 · Todos los derechos reservados</p>
 </footer>
@@ -166,16 +167,11 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:28px 18px 40px
 <script>
 {
   const CHECKOUT_URL = 'https://pay.hotmart.com/A108680340K';
-  const art = (t, motif, bg) => `<svg viewBox="0 0 150 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g${t.length}" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="${bg}"/></radialGradient></defs><rect width="150" height="200" fill="url(#g${t.length})"/><circle cx="75" cy="78" r="44" fill="none" stroke="#e9b949" stroke-width="3" opacity=".9"/>${motif}<text x="75" y="178" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" font-weight="700" fill="#2b2118">${t}</text></svg>`;
-  const M = {
-    heart: '<path d="M75 108 C40 84 48 56 66 58 C72 58 75 64 75 64 C75 64 78 58 84 58 C102 56 110 84 75 108Z" fill="#b3121f"/><path d="M75 40 v18 M66 49 h18" stroke="#e9b949" stroke-width="4"/>',
-    rose: '<path d="M75 46 l10 30 l-10 34 l-10 -34z" fill="#1f6b5a"/><circle cx="75" cy="78" r="16" fill="#f2c230"/><path d="M60 118 q15 -10 30 0" stroke="#b3121f" stroke-width="4" fill="none"/>',
-    family: '<circle cx="58" cy="70" r="10" fill="#6d4c2e"/><circle cx="92" cy="70" r="10" fill="#6d4c2e"/><circle cx="75" cy="86" r="8" fill="#6d4c2e"/><path d="M46 112 q12 -26 24 0 M80 112 q12 -26 24 0 M66 116 q9 -18 18 0" fill="#7a5c9e"/>',
-    angel: '<path d="M75 50 l8 60 h-16z" fill="#c0c7d6"/><path d="M68 70 q-30 -10 -34 18 q20 -8 34 -6z M82 70 q30 -10 34 18 q-20 -8 -34 -6z" fill="#fff" stroke="#c9b27a"/><path d="M75 38 v62" stroke="#e9b949" stroke-width="3"/>'
-  };
-  const items = [['Sagrado Corazón','heart','#e7c7a8'],['Virgen de Guadalupe','rose','#cfe2d6'],['Sagrada Familia','family','#e8d7ef'],['San Miguel Arcángel','angel','#d7dde8']];
-  document.getElementById('gallery').innerHTML = items.map(([t,m,b]) => `<div class="card">${art(t,M[m],b)}<b>${t}</b></div>`).join('');
-  document.getElementById('hero-frames').innerHTML = items.slice(0,3).map(([t,m,b]) => `<div class="frame">${art(t,M[m],b)}</div>`).join('');
+  const U = {"sagrado-corazon": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Batoni_sacred_heart.jpg", "virgen-guadalupe": "https://upload.wikimedia.org/wikipedia/commons/2/20/Virgen_de_Guadalupe_1531.jpg", "sagrada-familia": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Sagrada_Familia_del_pajarito_%28Murillo%29.jpg/960px-Sagrada_Familia_del_pajarito_%28Murillo%29.jpg", "san-miguel": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Guido_Reni_031.jpg/960px-Guido_Reni_031.jpg", "san-jose": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Guido_Reni_-_St_Joseph_with_the_Infant_Jesus_-_WGA19304.jpg/960px-Guido_Reni_-_St_Joseph_with_the_Infant_Jesus_-_WGA19304.jpg"};
+  const img = (f,t) => `<img src="${U[f]}" alt="${t}" loading="lazy">`;
+  const items = [['sagrado-corazon','Sagrado Corazón de Jesús'],['virgen-guadalupe','Virgen de Guadalupe'],['sagrada-familia','Sagrada Familia'],['san-miguel','San Miguel Arcángel']];
+  document.getElementById('gallery').innerHTML = items.map(([f,t]) => `<div class="card">${img(f,t)}<b>${t}</b></div>`).join('');
+  document.getElementById('hero-frames').innerHTML = [['sagrado-corazon','Sagrado Corazón'],['virgen-guadalupe','Virgen de Guadalupe'],['san-jose','San José']].map(([f,t]) => `<div class="frame">${img(f,t)}</div>`).join('');
   const ready = CHECKOUT_URL.startsWith('http');
   const href = () => { if (!ready) return '#oferta'; const u = new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v,k)=>{ if(!u.searchParams.has(k)) u.searchParams.set(k,v); }); return u.toString(); };
   document.querySelectorAll('[data-cta]').forEach(a => { a.href = href(); a.addEventListener('click', () => { try { window.fbq && fbq('track','InitiateCheckout'); } catch(e){} }); });
